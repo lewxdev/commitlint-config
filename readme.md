@@ -1,6 +1,6 @@
 # commitlint-config
 
-my shared [commitlint config](commitlint-config.json) for Conventional Commits
+my shared [commitlint config](index.js) for Conventional Commits
 
 ## setup
 
