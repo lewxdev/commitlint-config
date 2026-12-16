@@ -2,7 +2,9 @@
 
 my shared [commitlint](https://commitlint.js.org/) config for Conventional Commits
 
-the entire first line has a 50-character limit, including the type, optional scope and punctuation
+leave out the scope: use `fix: ...`, not `fix(cli): ...`
+
+the entire first line has a 50-character limit, including the type and punctuation
 
 body lines can be up to 72 characters, with commitlint's usual exception for URLs
 
