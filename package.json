@@ -2,14 +2,12 @@
   "name": "@lewxdev/commitlint-config",
   "version": "0.1.0",
   "description": "shared commitlint config for lewxdev repositories",
-  "exports": "./index.js",
-  "files": [
-    "index.js"
-  ],
   "repository": "github:lewxdev/commitlint-config",
   "license": "UNLICENSED",
+  "type": "module",
+  "exports": "./index.js",
+  "files": ["index.js"],
   "dependencies": {
     "@commitlint/config-conventional": "21.3.0"
-  },
-  "type": "module"
+  }
 }

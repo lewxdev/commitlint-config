@@ -6,6 +6,6 @@ export default {
     "body-leading-blank": [2, "always"],
     "body-max-line-length": [2, "always", 72],
     "footer-leading-blank": [2, "always"],
-    "footer-max-line-length": [0]
-  }
+    "footer-max-line-length": [0],
+  },
 };
