@@ -14,26 +14,28 @@ commitlint still skips its usual generated messages, including merge and revert 
 
 with Node.js 22.12.0 or later, install directly from GitHub
 
-~~~sh
+```sh
 npm install -D @commitlint/cli@21 'github:lewxdev/commitlint-config'
-~~~
+```
 
 without a ref, npm uses the default branch on first install
 
 to pin a revision, append `#<commit-sha>` or `#<tag>` to the GitHub specifier
 
-add this to `commitlint.config.mjs`
+in your commitlint config
 
-~~~js
-export default { extends: ["@lewxdev"] };
-~~~
+```json
+{
+  "extends": ["@lewxdev"]
+}
+```
 
 ## usage
 
 check the latest commit
 
-~~~sh
+```sh
 npx commitlint --from HEAD~1
-~~~
+```
 
 for automatic checks, wire commitlint into a Git hook or CI
