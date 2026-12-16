@@ -29,3 +29,14 @@ npx commitlint --from HEAD~1
 ```
 
 for automatic checks, wire commitlint into a Git hook or CI
+
+## release
+
+```sh
+npm version patch
+git push --follow-tags
+```
+
+use `minor` or `major` for other version bumps
+
+pushing the tag publishes to npm and creates a GitHub Release
