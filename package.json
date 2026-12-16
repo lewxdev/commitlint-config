@@ -1,7 +1,7 @@
 {
   "name": "@lewxdev/commitlint-config",
   "version": "0.1.0",
-  "description": "Conventional Commits with a 50-character header limit",
+  "description": "shared commitlint config for lewxdev repositories",
   "exports": "./commitlint-config.json",
   "files": [
     "commitlint-config.json"
