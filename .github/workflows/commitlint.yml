@@ -1,0 +1,39 @@
+name: commitlint
+
+on: workflow_call
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          package-manager-cache: false
+
+      - name: lint pull request commits
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        env:
+          GIT_DIR: ${{ github.workspace }}/.git
+        run: |
+          marker=$(uuidgen)
+          echo "::stop-commands::$marker"
+          trap 'echo "::$marker::"' EXIT
+
+          npm exec --yes --ignore-scripts \
+            --package @commitlint/cli@21 \
+            --package @lewxdev/commitlint-config@0.1.1 -- \
+            commitlint \
+              --config /dev/stdin \
+              --extends @lewxdev \
+              --from "${{ github.event.pull_request.base.sha }}" \
+              --to "${{ github.event.pull_request.head.sha }}" <<<'{}'
