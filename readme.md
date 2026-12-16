@@ -10,6 +10,8 @@ body lines can be up to 72 characters, with commitlint's usual exception for URL
 
 footers and trailers have no line-length limit
 
+leave a blank line before the body or footer if you include one
+
 commitlint still skips its usual generated messages, including merge and revert messages
 
 ## setup
