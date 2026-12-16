@@ -1,6 +1,14 @@
 name: commitlint
 
-on: workflow_call
+on:
+  workflow_call:
+    inputs:
+      from:
+        required: true
+        type: string
+      to:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -19,21 +27,25 @@ jobs:
           node-version: 'lts/*'
           package-manager-cache: false
 
-      - name: lint pull request commits
+      - name: commitlint
         shell: bash
         working-directory: ${{ runner.temp }}
         env:
           GIT_DIR: ${{ github.workspace }}/.git
+          COMMITLINT_FROM: ${{ inputs.from }}
+          COMMITLINT_TO: ${{ inputs.to }}
         run: |
+          : "${COMMITLINT_FROM:?}"
+          : "${COMMITLINT_TO:?}"
+
           marker=$(uuidgen)
           echo "::stop-commands::$marker"
           trap 'echo "::$marker::"' EXIT
 
           npm exec --yes --ignore-scripts \
             --package @commitlint/cli@21 \
-            --package @lewxdev/commitlint-config@0.1.1 -- \
+            --package @lewxdev/commitlint-config@latest -- \
             commitlint \
-              --config /dev/stdin \
               --extends @lewxdev \
-              --from "${{ github.event.pull_request.base.sha }}" \
-              --to "${{ github.event.pull_request.head.sha }}" <<<'{}'
+              --from "$COMMITLINT_FROM" \
+              --to "$COMMITLINT_TO"
